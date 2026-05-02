@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="مطعم الأمير - طلب أونلاين. أكل طازة يومياً، جودة وسرعة في التوصيل.">
+  <title>مطعم الأمير | طلب أونلاين</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23ffb703'/%3E%3Ctext x='50' y='68' text-anchor='middle' font-size='52' fill='%23201400' font-family='Arial'%3E🍽️%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+
+<header class="topbar">
+  <div class="container topbar__inner">
+    <a class="brand" href="#home">
+  <img class="brand__logo-img" src="images/logo.jpeg" alt="مطعم الأمير" width="40" height="40">
+  <span class="brand__name">مطعم الأمير</span>
+</a>
+
+    <div class="search">
+      <input id="searchInput" class="search__input" type="search" placeholder="ابحث عن أي صنف..." aria-label="بحث" autocomplete="off">
+      <button class="search__clear" id="clearSearchBtn" type="button" aria-label="مسح البحث" hidden>✕</button>
+      <div class="search-results" id="searchResults" hidden></div>
+    </div>
+
+    <nav class="nav" aria-label="التنقل">
+      <a class="nav__link" href="#about">من نحن</a>
+      <a class="nav__link" href="#offers">العروضات</a>
+      <a class="nav__link" href="#meals">الوجبات</a>
+      <a class="nav__link" href="#sandwiches">سندويشات</a>
+      <a class="nav__link" href="#burgers">برغر</a>
+      <a class="nav__link" href="#rice">الرز</a>
+      <a class="nav__link" href="#drinks">مشروبات</a>
+    </nav>
+
+    <button class="btn btn--primary" id="openCartBtn" type="button">
+      السلة <span class="cart-badge" id="cartCount">0</span>
+    </button>
+  </div>
+
+  <div class="container search-hint" id="searchHint" hidden>
+    نتيجة البحث: <strong id="searchCount">0</strong> صنف
+    <span class="muted">| للرجوع امسح البحث</span>
+  </div>
+</header>
+
+<button class="floating-cart" id="floatingCartBtn" type="button" aria-label="فتح السلة">
+  <span class="floating-cart__icon" aria-hidden="true">🛒</span>
+  <span class="floating-cart__text">السلة</span>
+  <span class="floating-cart__badge" id="floatingCartCount">0</span>
+</button>
+
+<main id="home">
+  <section class="hero section" data-section>
+    <div class="container hero__grid">
+      <div class="hero__text">
+        <span class="badge">أكل طازة يوميا</span>
+        <h1>أهلا في مطعم الأمير</h1>
+        <p class="hero__desc">
+          اختر الأصناف وحدد الكمية. السعر يظهر بالدولار وباللبناني على صرف ثابت.
+          اضغط "إضافة للسلة" ثم افتح السلة لتأكيد الطلب.
+        </p>
+        <div class="hero__actions">
+          <button class="btn btn--primary btn--lg" id="openCartBtn2" type="button">افتح السلة</button>
+          <a class="btn btn--ghost btn--lg" href="#sandwiches">شوف المنيو</a>
+        </div>
+        <div class="rate">
+          <span class="rate__label">سعر الصرف:</span>
+          <strong class="rate__value" id="rateText">1$ = 90,000 LBP</strong>
+        </div>
+      </div>
+
+      <div class="hero__visual" aria-hidden="true">
+        <div class="hero__card hero__card--static">
+          <img class="hero__img" id="heroImg" src="images/logo.jpeg" alt="مطعم الأمير" width="1200" height="700" fetchpriority="high" loading="eager" decoding="sync" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 1200 700\'%3E%3Crect width=\'1200\' height=\'700\' fill=\'%230b0c10\'/%3E%3Ctext x=\'600\' y=\'355\' text-anchor=\'middle\' font-size=\'42\' fill=\'%23ffb703\' font-family=\'Cairo, Arial\'%3E%D9%85%D8%B7%D8%B9%D9%85%20%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1%3C/text%3E%3Ctext x=\'600\' y=\'420\' text-anchor=\'middle\' font-size=\'24\' fill=\'%23fb8500\' font-family=\'Cairo, Arial\'%3E%D8%AC%D9%88%D8%AF%D8%A9%20%7C%20%D9%86%D8%B8%D8%A7%D9%81%D8%A9%20%7C%20%D8%B3%D8%B1%D8%B9%D8%A9%3C/text%3E%3C/svg%3E'">
+          <div class="hero__overlay-badges">
+            <span class="hero__mini-badge">جودة</span>
+            <span class="hero__mini-badge">نضافة</span>
+            <span class="hero__mini-badge">سرعة</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about" data-section>
+    <div class="container">
+      <div class="about-pro">
+        <div class="about-pro__content">
+          <span class="pill">عن مطعم الأمير</span>
+          <h2>جودة مدروسة، طعم ثابت، وتجربة طلب مريحة</h2>
+          <p class="about-pro__lead">
+            في مطعم الأمير منلتزم بمعايير نظافة عالية ومكونات طازة يوميا، مع وصفات ثابتة وصوصات خاصة بتعطي نفس الطعم كل مرة.
+            هدفنا يكون طلبك سريع، مرتب، وواضح من أول كبسة لحد ما يوصل لعندك.
+          </p>
+          <div class="about-pro__features">
+            <div class="feature">
+              <div class="feature__icon" aria-hidden="true">✅</div>
+              <div>
+                <h3>مكونات منتقاة</h3>
+                <p>تحضير يومي وجودة عالية ضمن معايير ثابتة.</p>
+              </div>
+            </div>
+            <div class="feature">
+              <div class="feature__icon" aria-hidden="true">⚡</div>
+              <div>
+                <h3>تنفيذ سريع</h3>
+                <p>نشتغل بترتيب لتاخد طلبك بأسرع وقت ممكن.</p>
+              </div>
+            </div>
+            <div class="feature">
+              <div class="feature__icon" aria-hidden="true">⭐</div>
+              <div>
+                <h3>طعم مضمون</h3>
+                <p>تتبيلات وصوصات خاصة تعطي نفس التجربة كل مرة.</p>
+              </div>
+            </div>
+          </div>
+          <div class="about-pro__stats">
+            <div class="stat">
+              <span class="stat__num" id="rateStat">90,000</span>
+              <span class="stat__label">صرف ثابت للواجهة</span>
+            </div>
+            <div class="stat">
+              <span class="stat__num">منيو واضح</span>
+              <span class="stat__label">أقسام مرتبة وسهلة</span>
+            </div>
+            <div class="stat">
+              <span class="stat__num">بحث فوري</span>
+              <span class="stat__label">نتائج مع صورة وسعر</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-pro__visual" aria-hidden="true">
+          <div class="glass-card">
+            <div class="glass-card__top">
+              <div class="dot dot--r"></div>
+              <div class="dot dot--y"></div>
+              <div class="dot dot--g"></div>
+            </div>
+            <div class="glass-card__body">
+              <div class="about-static">
+                <div class="about-static__header">
+                  <span class="about-static__pill">تجربة المطعم</span>
+                  <h3 class="about-static__title">نفس الطعم، نفس الجودة، كل مرة</h3>
+                  <p class="muted about-static__desc">
+                    مطعم الأمير. هدفنا تكون تجربة الطلب سهلة، والمنتج واضح، والوقت محترم.
+                  </p>
+                </div>
+                <div class="static-cards">
+                  <div class="static-card"><span class="static-card__icon">🍽️</span><span class="static-card__text">الأمير</span></div>
+                  <div class="static-card"><span class="static-card__icon">🧼</span><span class="static-card__text">نظافة</span></div>
+                  <div class="static-card"><span class="static-card__icon">⚡</span><span class="static-card__text">سرعة</span></div>
+                  <div class="static-card"><span class="static-card__icon">⭐</span><span class="static-card__text">جودة</span></div>
+                  <div class="static-card"><span class="static-card__icon">🔥</span><span class="static-card__text">طازة</span></div>
+                  <div class="static-card"><span class="static-card__icon">🛵</span><span class="static-card__text">دليفري</span></div>
+                </div>
+                <div class="about-static__cards">
+                  <div class="mini-card">
+                    <div class="mini-card__icon" aria-hidden="true">🥗</div>
+                    <div class="mini-card__body">
+                      <strong>مكونات طازة</strong>
+                      <p class="muted">تحضير يومي ونكهة ثابتة.</p>
+                    </div>
+                  </div>
+                  <div class="mini-card">
+                    <div class="mini-card__icon" aria-hidden="true">🧾</div>
+                    <div class="mini-card__body">
+                      <strong>طلب واضح</strong>
+                      <p class="muted">سلة مرتبة وإجمالي بالدولار واللبناني.</p>
+                    </div>
+                  </div>
+                  <div class="mini-card">
+                    <div class="mini-card__icon" aria-hidden="true">🔎</div>
+                    <div class="mini-card__body">
+                      <strong>بحث فوري</strong>
+                      <p class="muted">نتائج مباشرة مع صورة وسعر.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="chips">
+                  <span class="chip">تحضير يومي</span>
+                  <span class="chip">جودة عالية</span>
+                  <span class="chip">نظافة</span>
+                  <span class="chip">سرعة بالتنفيذ</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="offers" data-section>
+    <div class="container">
+      <div class="section__head">
+        <h2>العروضات الخاصة</h2>
+        <p>عدّل العروض والأسعار والصور براحتك.</p>
+      </div>
+      <div class="grid" id="offersGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="meals" data-section>
+    <div class="container">
+      <div class="section__head">
+        <h2>قسم الوجبات</h2>
+        <p>اضغط "إضافة" لإضافة الصنف.</p>
+      </div>
+      <div class="grid" id="mealsGrid"></div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="sandwiches" data-section>
+    <div class="container">
+      <div class="section__head">
+        <h2>قسم السندويشات</h2>
+        <p>السعر ثابت لكل صنف، والإجمالي ينحسب حسب الكمية.</p>
+      </div>
+      <div class="grid" id="sandwichesGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="burgers" data-section>
+    <div class="container">
+      <div class="section__head">
+        <h2>قسم البرغر</h2>
+        <p>اختار البرغر والكمية.</p>
+      </div>
+      <div class="grid" id="burgersGrid"></div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="rice" data-section>
+    <div class="container">
+      <div class="section__head">
+        <h2>قسم الرز</h2>
+        <p>اختار طبق الرز مع الصنف.</p>
+      </div>
+      <div class="grid" id="riceGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="drinks" data-section>
+    <div class="container">
+      <div class="section__head">
+        <h2>قسم المشروبات</h2>
+        <p>اختار مشروبك مع طلبك.</p>
+      </div>
+      <div class="grid" id="drinksGrid"></div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="delivery" data-section>
+    <div class="container">
+      <div class="delivery-card">
+        <div class="delivery-card__icon" aria-hidden="true">🛵</div>
+        <div class="delivery-card__body">
+          <h2>وقت توصيل الطلب</h2>
+          <p class="muted">دلفري من <strong>15د</strong> إلى <strong>30د</strong> (حسب المنطقة والضغط).</p>
+        </div>
+        <a class="btn btn--primary" href="#home">اطلب هلأ</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year"></span> مطعم الأمير</p>
+      <a class="footer__link" href="#home">رجوع للأعلى</a>
+    </div>
+  </footer>
+</main>
+
+<div class="overlay" id="overlay" hidden></div>
+<aside class="drawer" id="cartDrawer" aria-hidden="true">
+  <div class="drawer__head">
+    <h2>سلة المشتريات</h2>
+    <button class="icon-btn" id="closeCartBtn" type="button" aria-label="إغلاق">✕</button>
+  </div>
+  <div class="drawer__body">
+    <div class="drawer__actions">
+      <button class="btn btn--ghost" id="clearCartBtn" type="button">تفريغ السلة</button>
+    </div>
+    <div class="cart" id="cartItems"></div>
+    <div class="note">
+      <div class="form-grid">
+        <div class="field">
+          <label class="label" for="customerName">الاسم *</label>
+          <input id="customerName" type="text" placeholder="اكتب اسمك" maxlength="60">
+        </div>
+        <div class="field">
+          <label class="label" for="customerAddress">العنوان *</label>
+          <input id="customerAddress" type="text" placeholder="المنطقة، الشارع، اسم المبنى..." maxlength="120">
+        </div>
+        <div class="field">
+          <label class="label" for="customerFloor">أي طابق؟ *</label>
+          <input id="customerFloor" type="text" placeholder="مثلا: طابق 3" maxlength="30">
+        </div>
+      </div>
+      <label class="label" for="orderNote">ملاحظة (اختياري)</label>
+      <textarea id="orderNote" rows="3" placeholder="مثلا: بدون بصل، زيادة صوص..." maxlength="300"></textarea>
+    </div>
+  </div>
+  <div class="drawer__footer">
+    <div class="summary-line">
+      <span>الإجمالي (USD)</span>
+      <strong id="totalUSD">$0.00</strong>
+    </div>
+    <div class="summary-line">
+      <span>الإجمالي (LBP)</span>
+      <strong id="totalLBP">0 LBP</strong>
+    </div>
+    <button class="btn btn--primary btn--lg" id="sendWhatsAppBtn" type="button">
+      تأكيد وإرسال على واتساب
+    </button>
+    <p class="hint">سيتم فتح واتساب وإرسال الطلب إلى <strong>+961 81 351 043</strong>.</p>
+  </div>
+</aside>
+
+<div class="img-modal" id="imgModal" hidden>
+  <div class="img-modal__backdrop" data-close></div>
+  <div class="img-modal__panel" role="dialog" aria-modal="true" aria-label="عرض الصورة">
+    <button class="img-modal__close" type="button" aria-label="إغلاق" data-close>✕</button>
+    <img id="imgModalPic" alt="صورة مكبرة">
+    <div class="img-modal__caption" id="imgModalCaption"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
